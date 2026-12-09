@@ -1,0 +1,39 @@
+/*
+ * Mauzo Plus status page theme: the colour variables Upptime's status page
+ * reads (loaded through `themeUrl`). Same palette as the Mauzo Plus app
+ * (backend/resources/css/pos.css and Vantage/lib/theme/app_theme.dart):
+ *   primary #515b92 (dark #323f85, tint #eef0fa), gold accent #e0a526,
+ *   surface #f5f6fa, ink #1b2140, success #16a34a, warning #f59e0b,
+ *   danger #dc2626. Light only, like the app.
+ * Layout and component styling lives in mauzo.css, which loads after
+ * Upptime's global.css so it wins at equal specificity.
+ */
+html:root {
+  color-scheme: light;
+  --body-background-color: #f5f6fa;
+  --body-text-color: #1b2140;
+  --card-background-color: #ffffff;
+  --nav-background-color: #515b92;
+  --nav-border-bottom-color: transparent;
+  --nav-current-border-bottom-color: #e0a526;
+  --card-border-color: #e7e8f1;
+  --down-border-left-color: #dc2626;
+  --down-background-color: #fef2f2;
+  --degraded-border-left-color: #f59e0b;
+  --up-border-left-color: #16a34a;
+  --tag-color: #ffffff;
+  --tag-up-background-color: #16a34a;
+  --tag-down-background-color: #dc2626;
+  --tag-degraded-background-color: #d97706;
+  --change-background-color: #fbebc4;
+  --error-button-border-color: #323f85;
+  --error-button-background-color: #515b92;
+  --error-button-color: #ffffff;
+  --submit-button-border-color: #323f85;
+  --submit-button-background-color: #515b92;
+  --submit-button-color: #ffffff;
+  --code-color: #323f85;
+  --code-background-color: #eef0fa;
+  --graph-opacity: 1;
+  --graph-filter: none;
+}

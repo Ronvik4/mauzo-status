@@ -1,6 +1,10 @@
 owner: Ronvik4
 repo: mauzo-status
 
+# Response-time chart on each service's history page, in the app's blue.
+graphBackgroundColor: "#dde1f3"
+graphBorderColor: "#515b92"
+
 # Checked every 5 minutes from GitHub Actions. When one goes down, Upptime
 # opens an issue in this repo (GitHub emails the assignee) and closes it
 # when the site recovers.
@@ -10,16 +14,28 @@ assignees:
 sites:
   - name: Website
     url: https://kadetech.online
+    icon: https://ronvik4.github.io/mauzo-status/favicon.png
   - name: POS app
     url: https://kadetech.online/pos
+    icon: https://ronvik4.github.io/mauzo-status/favicon.png
   - name: API
     url: https://kadetech.online/api/v1/health
+    icon: https://ronvik4.github.io/mauzo-status/favicon.png
   - name: Sign-in page
     url: https://kadetech.online/login
+    icon: https://ronvik4.github.io/mauzo-status/favicon.png
 
 status-website:
   baseUrl: /mauzo-status
-  logoUrl: https://kadetech.online/images/email/mauzo-plus-avatar.png
+  # Look and feel of the Mauzo Plus app (colours, Poppins, app bar, cards).
+  # Images, fonts and styles are served from this repo's assets/ folder so
+  # the page still renders while kadetech.online itself is down.
+  logoUrl: https://ronvik4.github.io/mauzo-status/mauzo-plus-logo.png
+  favicon: https://ronvik4.github.io/mauzo-status/favicon.png
+  themeUrl: https://ronvik4.github.io/mauzo-status/mauzo-theme.css
+  links:
+    - rel: stylesheet
+      href: https://ronvik4.github.io/mauzo-status/mauzo.css
   name: Mauzo Plus Status
   introTitle: "**Mauzo Plus** service status"
   introMessage: Live availability and response times of the Mauzo Plus website, POS app and API, checked every 5 minutes.

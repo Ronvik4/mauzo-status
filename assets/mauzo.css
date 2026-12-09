@@ -1,0 +1,240 @@
+/*
+ * Mauzo Plus status page: component styling to match the Mauzo Plus app.
+ * Phone app bar (#515b92, white logo tile, 12px radii), white cards on a
+ * light surface, Poppins, pill chips, gold for the one active marker.
+ *
+ * Upptime's Svelte components carry scoped styles (`.x.svelte-hash`), so
+ * overrides of those are prefixed with #sapper to outrank them without
+ * !important. Colours come from mauzo-theme.css.
+ */
+
+/* Poppins (OFL, poppins-LICENSE.txt), the app's face, self-hosted so the page
+   does not depend on another host while Mauzo Plus may be down. */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("poppins-latin-700-normal.woff2") format("woff2"); }
+
+html:root {
+  --mz-primary: #515b92;
+  --mz-primary-dark: #323f85;
+  --mz-primary-tint: #eef0fa;
+  --mz-primary-soft: #dde1f3;
+  --mz-gold: #e0a526;
+  --mz-ink: #1b2140;
+  --mz-muted: #6b7280;
+  --mz-border: #e7e8f1;
+  --mz-radius: 12px;
+}
+
+html { background: var(--body-background-color); }
+
+html body {
+  font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+/* ---- App bar ---------------------------------------------------------- */
+#sapper nav {
+  font-weight: 500;
+  padding: 0 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 0;
+  box-shadow: 0 2px 10px rgba(31, 36, 80, 0.28);
+}
+#sapper nav .container { max-width: 880px; padding: 0; min-height: 64px; }
+#sapper nav .logo {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.1px;
+  padding: 0.75rem 0;
+  margin-right: 1.5rem;
+}
+#sapper nav .logo img {
+  height: 40px;
+  width: 40px;
+  box-sizing: border-box;
+  padding: 4px;
+  object-fit: contain;
+  border-radius: var(--mz-radius);
+  background: #fff;
+  margin-right: 0.75rem;
+}
+#sapper nav li a {
+  color: rgba(255, 255, 255, 0.78);
+  padding: 1.35rem 1rem 1.2rem;
+  font-size: 0.92rem;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, background 0.2s;
+}
+#sapper nav li a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+#sapper nav li a[aria-current] { color: #fff; border-bottom-color: var(--mz-gold); }
+#sapper nav a:focus-visible { outline: 2px solid var(--mz-gold); outline-offset: -4px; border-radius: 8px; }
+
+/* ---- Page ------------------------------------------------------------- */
+#sapper main.container { max-width: 880px; padding: 0 1.25rem; }
+
+#sapper main > header { margin-bottom: 2rem; }
+#sapper main h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--mz-ink);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+#sapper main h1 strong { color: var(--mz-primary); font-weight: 700; }
+#sapper main p.lead { font-size: 1rem; color: #4b5563; max-width: 62ch; margin: 0; }
+
+#sapper main h2 { font-size: 1.15rem; font-weight: 700; color: var(--mz-ink); margin-bottom: 0.75rem; }
+#sapper main h3 {
+  opacity: 1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mz-muted);
+}
+#sapper main h4 { font-weight: 600; font-size: 1.02rem; margin: 0 0 0.35rem; color: var(--mz-ink); }
+
+#sapper a { color: var(--mz-primary); }
+#sapper a:hover { color: var(--mz-primary-dark); }
+
+/* ---- "All systems operational" banner ------------------------------- */
+/* Upptime renders this card (with a hard-coded emoji) only when there is no
+   open incident. Its text is replaced by the app-style status line: a
+   pulsing green dot, a title and a short detail. */
+#sapper main > article.up:not(.link) {
+  font-size: 0;
+  padding: 1rem 1.25rem 1rem 3.4rem;
+  background:
+    radial-gradient(circle at 1.75rem 50%, #16a34a 0 6px, rgba(22, 163, 74, 0.2) 7px 11px, transparent 12px),
+    #f0fdf4;
+  border: 1px solid #bbf7d0;
+  margin-bottom: 0.5rem;
+}
+#sapper main > article.up:not(.link)::before {
+  content: "All systems operational";
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--mz-ink);
+}
+#sapper main > article.up:not(.link)::after {
+  content: "All Mauzo Plus services are up. Checked every 5 minutes.";
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+/* ---- Range chips (24h / 7d / 30d / 1y / all) -------------------------- */
+#sapper form.r {
+  gap: 2px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--mz-border);
+  border-radius: 999px;
+}
+#sapper form.r label {
+  display: inline-block;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+#sapper form.r label:hover { background: var(--mz-primary-tint); color: var(--mz-primary-dark); }
+#sapper form.r input:checked + label { background: var(--mz-primary); color: #fff; font-weight: 600; }
+
+/* ---- Cards ------------------------------------------------------------ */
+#sapper article {
+  border-radius: var(--mz-radius);
+  border: 1px solid var(--mz-border);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+}
+#sapper article + article { margin-top: 0.75rem; }
+#sapper article.up, #sapper article.down, #sapper article.degraded { border-left-width: 4px; border-left-style: solid; }
+#sapper article.link:hover {
+  border-color: var(--mz-primary-soft);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+#sapper article.down-active { background: var(--down-background-color); }
+#sapper article a { text-decoration: none; color: inherit; }
+#sapper article div { color: var(--mz-muted); font-size: 0.88rem; }
+
+/* Uptime and response-time figures: the app's stat chips. */
+#sapper .data {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--mz-primary-tint);
+  color: var(--mz-primary-dark);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#sapper .changed + section .data { background: var(--change-background-color); }
+
+/* Response-time graphs: Upptime draws them in teal; the PNG is used as a
+   mask so the shape is repainted in the brand blue (red when down). */
+#sapper main article.graph.link { background-image: none; overflow: hidden; }
+#sapper main article.graph.link::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  right: 0;
+  width: 46%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(81, 91, 146, 0.5), rgba(81, 91, 146, 0.14));
+  -webkit-mask: var(--background) right bottom / contain no-repeat;
+  mask: var(--background) right bottom / contain no-repeat;
+}
+#sapper main article.graph.down::before { background: linear-gradient(180deg, rgba(220, 38, 38, 0.32), rgba(220, 38, 38, 0.08)); }
+#sapper main article.graph.degraded::before { background: linear-gradient(180deg, rgba(245, 158, 11, 0.34), rgba(245, 158, 11, 0.08)); }
+#sapper main article.graph > * { position: relative; }
+
+/* ---- Tags ------------------------------------------------------------- */
+#sapper .tag {
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  margin-top: -0.15rem;
+}
+
+/* ---- Buttons ---------------------------------------------------------- */
+#sapper a.error-button, #sapper .submit-button {
+  border-radius: var(--mz-radius);
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  text-decoration: none;
+}
+
+/* ---- Footer ----------------------------------------------------------- */
+#sapper footer { opacity: 1; color: var(--mz-muted); font-size: 0.82rem; margin-top: 3rem; }
+#sapper footer a { color: var(--mz-primary); }
+
+/* ---- Phones ----------------------------------------------------------- */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  #sapper nav { padding: 0 0.75rem; overflow-x: visible; white-space: normal; }
+  #sapper nav .container { flex-wrap: wrap; }
+  #sapper nav .logo { margin-right: 0; }
+  #sapper nav ul { width: 100%; justify-content: flex-start; overflow-x: auto; margin: 0 -0.25rem; }
+  #sapper nav li a { padding: 0.6rem 0.75rem 0.7rem; white-space: nowrap; }
+  #sapper main.container { padding: 0 1rem; }
+  #sapper main h1 { font-size: 1.4rem; }
+  #sapper main article.graph.link::before { width: 55%; opacity: 0.8; }
+  #sapper div.f.changed { row-gap: 0.6rem; }
+}
